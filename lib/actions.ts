@@ -29,7 +29,7 @@ export const actions: Record<string, H> = {
     const email = str(body.email, 200).toLowerCase(), name = str(body.name, 100), role = str(body.role, 20) as Role;
     need(/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), "Valid email required"); need(name, "Name required");
     const pe = validatePassword(body.password); if (pe) throw E(400, pe);
-    const isAdmin = adminEmails().includes(email);
+    const isAdmin = false;
     need(isAdmin || SELF_REGISTER_ROLES.includes(role), "Invalid account type");
     if (one("SELECT 1 x FROM users WHERE email=?", email)) throw E(409, "Email already registered");
     const finalRole: Role = isAdmin ? "admin" : role;
