@@ -1,0 +1,12 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+body { @apply bg-[#fffaf5] text-ink antialiased; }
+.btn { @apply inline-flex items-center justify-center rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-card hover:bg-brand-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 disabled:opacity-60 transition; }
+.btn-sm { @apply inline-flex items-center rounded-full border border-brand-300 bg-white px-3 py-1 text-xs font-semibold text-brand-700 hover:bg-brand-50 disabled:opacity-60; }
+.btn-ghost { @apply inline-flex items-center rounded-full border px-5 py-2.5 text-sm font-semibold hover:bg-white; }
+.input { @apply mt-1 block w-full rounded-xl border border-gray-300 bg-white px-3 py-2 text-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200; }
+.card { @apply rounded-2xl bg-white p-5 shadow-card border border-orange-100; }
+.badge { @apply inline-block rounded-full px-2 py-0.5 text-xs font-semibold; }
+.badge-demo { @apply bg-amber-100 text-amber-800; } .badge-ok { @apply bg-green-100 text-green-800; } .badge-warn { @apply bg-gray-100 text-gray-700; }
+h1 { @apply text-3xl font-extrabold tracking-tight; } h2 { @apply text-xl font-bold; }
+table { @apply w-full text-sm; } th { @apply text-start font-semibold py-2 border-b; } td { @apply py-2 border-b border-gray-100 align-top; }
+.leaflet-container { font-family: inherit; }
