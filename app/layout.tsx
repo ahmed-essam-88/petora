@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (<html lang={l} dir={l === "ar" ? "rtl" : "ltr"}><body>
     {isDemoHost() && <div className="bg-amber-100 text-amber-900 text-center text-sm py-2 px-3">{l === "ar" ? "هذه نسخة عرض تجريبية: البيانات مؤقتة وتُمسح تلقائيًا. للاستخدام الفعلي شغّل التطبيق محليًا (راجع LOCAL_SETUP.md)." : "Live demo: data is temporary and resets automatically. For real use, run PETORA yourself (see LOCAL_SETUP.md)."}</div>}
     <header className="border-b bg-white/80 backdrop-blur sticky top-0 z-[1000]"><div className="mx-auto max-w-6xl flex flex-wrap items-center gap-4 px-4 py-3">
-      <Link href="/" className="text-2xl font-extrabold text-brand-600">🐾 {t("app", l)}</Link>
+      <Link href="/" className="text-2xl font-extrabold text-brand-600 flex items-center gap-2">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/icon.svg" alt="" className="h-8 w-8" />{t("app", l)}</Link>
       <nav className="flex flex-wrap gap-4 text-sm font-medium">{nav.map(([h, n]) => <Link key={h} href={h} className="hover:text-brand-600">{n}</Link>)}</nav>
       <div className="ms-auto flex items-center gap-3"><LocaleSwitch locale={l} />
         {u ? <><Link href="/notifications" className="text-sm relative" aria-label="Notifications">🔔{unread > 0 && <span className="absolute -top-2 -end-3 bg-red-600 text-white rounded-full text-[10px] px-1">{unread}</span>}</Link>
