@@ -1,4 +1,3 @@
-export const dynamic = "force-dynamic";
 import { NextResponse } from "next/server";
 import { one } from "@/lib/db";
 export const dynamic = "force-dynamic";
