@@ -20,7 +20,7 @@ let s="";process.stdin.on("data",d=>s+=d).on("end",async()=>{
 });`;
 
 function call(stmts: { sql: string; args?: any[] }[]) {
-  const buf = execFileSync(process.execPath, ["-e", CHILD], { input: JSON.stringify({ stmts }), env: { PATH: process.env.PATH || "", TURSO_URL: process.env.TURSO_URL!, TURSO_TOKEN: process.env.TURSO_TOKEN! }, maxBuffer: 64 * 1024 * 1024, timeout: 20000 });
+  const buf = execFileSync(process.execPath, ["-e", CHILD], { input: JSON.stringify({ stmts }), env: { PATH: process.env.PATH || "", TURSO_URL: process.env.TURSO_URL!, TURSO_TOKEN: process.env.TURSO_TOKEN! } as any, maxBuffer: 64 * 1024 * 1024, timeout: 20000 });
   const r = JSON.parse(buf.toString());
   if (r.error) throw new Error("remote db: " + r.error);
   return r.out as { rows: any[]; changes: number; id: number }[];
