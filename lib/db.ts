@@ -1,6 +1,7 @@
 // SQLite via Node's built-in node:sqlite (Node >= 22.5). Zero native dependencies, zero cost.
 import fs from "node:fs";
 import path from "node:path";
+import { remoteEnabled, openRemote } from "./remote";
 
 type DB = {
   exec(sql: string): void;
@@ -10,6 +11,7 @@ type DB = {
 const g = globalThis as any;
 
 export function openDb(file = process.env.DATABASE_FILE || (process.env.VERCEL ? "/tmp/petora.db" : "./data/petora.db")): DB {
+  if (remoteEnabled()) return openRemote();
   const abs = path.resolve(file);
   fs.mkdirSync(path.dirname(abs), { recursive: true });
   const sqlite = (process as any).getBuiltinModule("node:sqlite");
@@ -18,7 +20,7 @@ export function openDb(file = process.env.DATABASE_FILE || (process.env.VERCEL ?
   return db as DB;
 }
 export function db(): DB {
-  if (!g.__petoraDb) { g.__petoraDb = openDb(); migrate(g.__petoraDb); }
+  if (!g.__petoraDb) { g.__petoraDb = openDb(); if (!remoteEnabled()) migrate(g.__petoraDb); }
   return g.__petoraDb;
 }
 export function migrate(d: DB, dir = path.resolve("migrations")) {
