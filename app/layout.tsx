@@ -23,5 +23,5 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           : <><Link href="/login" className="text-sm font-semibold">{t("signin", l)}</Link><Link href="/register" className="btn !py-1.5">{t("signup", l)}</Link></>}</div></div></header>
     <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
     <footer className="border-t mt-12 py-6 text-center text-xs text-gray-500 px-4">{t("notVet", l)} · {t("demoNote", l)}</footer>
-  </body></html>);
+  <footer style={{textAlign:"center",padding:"14px 16px",fontSize:13,opacity:0.75}}><span dir="rtl" lang="ar">© احمد عصام محمد توفيق حسن</span></footer></body></html>);
 }
