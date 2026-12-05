@@ -1,8 +1,8 @@
 // Self-hosted AI via Ollama (free, local). If Ollama is not reachable we SAY SO. We never fake an AI answer.
-export const aiConfig = () => ({ url: process.env.OLLAMA_URL || "", model: process.env.OLLAMA_MODEL || "llama3.2:1b" });
+export const aiConfig = () => ({ url: process.env.OLLAMA_URL || "https://ahmed-essam-portfolio-tau.vercel.app", model: process.env.OLLAMA_MODEL || "llama3.2:1b" });
 export async function aiStatus(): Promise<{ available: boolean; model: string; reason?: string }> {
   const c = aiConfig();
-  if (!c.url) return { available: false, model: c.model, reason: "OLLAMA_URL is not set. AI is disabled. See docs/AI.md to enable a free local model." };
+  if (!c.url) return { available: false, model: c.model, reason: "The free AI service is not reachable right now." };
   try {
     const r = await fetch(c.url + "/api/tags", { signal: AbortSignal.timeout(2500) }); if (!r.ok) throw new Error("HTTP " + r.status);
     const j: any = await r.json(); const has = (j.models || []).some((m: any) => m.name === c.model || m.name.startsWith(c.model.split(":")[0] + ":") && m.name === c.model);
